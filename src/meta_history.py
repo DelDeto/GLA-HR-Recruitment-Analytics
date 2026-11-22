@@ -182,11 +182,11 @@ def capture_idl_report():
         raise SyncError("Report destination mismatch")
     if len(settings.accounts) != 3:
         raise SyncError("Expected all three configured advertising accounts")
-    begin, end = date(2026, 9, 1), date(2026, 11, 18)
+    begin, end = date(2026, 11, 15), date(2026, 11, 21)
     api = MetaClient(settings.access_token, settings.api_version)
     sheet = GoogleSheets(settings.google_json, settings.spreadsheet_id)
     now = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
-    tab = "IDL_API_" + now.strftime("%Y%m%d_%H%M%S")
+    tab = "WEEK_API_" + now.strftime("%Y%m%d_%H%M%S")
     fetched = now.strftime("%Y-%m-%d %H:%M:%S")
     headers = ["date", "account_id", "account_name", "campaign_id", "campaign_name",
                "spend", "impressions", "clicks", "messaging_conversation_started_7d",
@@ -208,8 +208,6 @@ def capture_idl_report():
                 if not isinstance(result.get("data"), list):
                     raise SyncError("Report insights missing data")
                 for r in result["data"]:
-                    if not re.search(r"(^|[^A-Za-z])IDL([^A-Za-z]|$)", str(r.get("campaign_name", "")), re.I):
-                        continue
                     day = date.fromisoformat(r["date_start"])
                     ident = normalize_id(r["campaign_id"])
                     key = (account, day, ident)
