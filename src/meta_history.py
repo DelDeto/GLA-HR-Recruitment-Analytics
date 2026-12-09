@@ -182,7 +182,7 @@ def capture_idl_report():
         raise SyncError("Report destination mismatch")
     if len(settings.accounts) != 3:
         raise SyncError("Expected all three configured advertising accounts")
-    begin, end = date(2026, 11, 29), date(2026, 12, 5)
+    begin, end = date(2026, 1, 1), date(2026, 12, 8)
     api = MetaClient(settings.access_token, settings.api_version)
     sheet = GoogleSheets(settings.google_json, settings.spreadsheet_id)
     now = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
